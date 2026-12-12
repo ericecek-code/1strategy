@@ -1,0 +1,210 @@
+{
+  "source": "Yahoo Finance chart API, H1, range 2y, stiahnuté pri spustení",
+  "limitations": [
+    "GC=F a ^NDX sú proxy, nie XAUUSD a NAS100 CFD z RF-Trader",
+    "SL sa počíta pred TP, ak sú obe v jednej H1 sviečke",
+    "náklady modelované 0,05R, nie skutočný spread",
+    "prototyp logiky, nie dôkaz hrany"
+  ],
+  "instruments": {
+    "EURUSD": {
+      "symbol": "EURUSD=X",
+      "variant": "variant1",
+      "bars": 12252,
+      "from": "2024-12-12T00:00:00+00:00",
+      "to": "2026-12-11T22:00:00+00:00",
+      "trades": 377,
+      "win_rate": 0.3501,
+      "avg_r": -0.0742,
+      "total_r": -27.99,
+      "profit_factor": 0.891,
+      "max_drawdown_r": 47.95,
+      "best_r": 1.75,
+      "worst_r": -1.05,
+      "exit_reasons": {
+        "stop": 245,
+        "target": 130,
+        "time": 2
+      },
+      "split_before_2026": {
+        "trades": 206,
+        "win_rate": 0.3155,
+        "avg_r": -0.1665,
+        "total_r": -34.3,
+        "profit_factor": 0.768,
+        "max_drawdown_r": 34.3,
+        "best_r": 1.75,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 141,
+          "target": 65
+        }
+      },
+      "split_from_2026": {
+        "trades": 171,
+        "win_rate": 0.3918,
+        "avg_r": 0.0369,
+        "total_r": 6.31,
+        "profit_factor": 1.058,
+        "max_drawdown_r": 22.4,
+        "best_r": 1.75,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 104,
+          "target": 65,
+          "time": 2
+        }
+      }
+    },
+    "XAUUSD_proxy_GC": {
+      "symbol": "GC=F",
+      "variant": "variant1",
+      "bars": 11396,
+      "from": "2024-12-12T04:00:00+00:00",
+      "to": "2026-12-11T21:59:55+00:00",
+      "trades": 323,
+      "win_rate": 0.3622,
+      "avg_r": -0.0341,
+      "total_r": -11.02,
+      "profit_factor": 0.948,
+      "max_drawdown_r": 23.83,
+      "best_r": 1.75,
+      "worst_r": -1.05,
+      "exit_reasons": {
+        "stop": 201,
+        "target": 114,
+        "time": 8
+      },
+      "split_before_2026": {
+        "trades": 178,
+        "win_rate": 0.3483,
+        "avg_r": -0.0738,
+        "total_r": -13.13,
+        "profit_factor": 0.891,
+        "max_drawdown_r": 23.83,
+        "best_r": 1.75,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 113,
+          "target": 60,
+          "time": 5
+        }
+      },
+      "split_from_2026": {
+        "trades": 145,
+        "win_rate": 0.3793,
+        "avg_r": 0.0146,
+        "total_r": 2.12,
+        "profit_factor": 1.023,
+        "max_drawdown_r": 11.55,
+        "best_r": 1.75,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 88,
+          "target": 54,
+          "time": 3
+        }
+      }
+    },
+    "GBPUSD": {
+      "symbol": "GBPUSD=X",
+      "variant": "variant2",
+      "bars": 12255,
+      "from": "2024-12-12T00:00:00+00:00",
+      "to": "2026-12-11T22:00:00+00:00",
+      "trades": 156,
+      "win_rate": 0.391,
+      "avg_r": 0.1068,
+      "total_r": 16.66,
+      "profit_factor": 1.169,
+      "max_drawdown_r": 13.07,
+      "best_r": 1.95,
+      "worst_r": -1.05,
+      "exit_reasons": {
+        "stop": 93,
+        "target": 57,
+        "time": 6
+      },
+      "split_before_2026": {
+        "trades": 79,
+        "win_rate": 0.3671,
+        "avg_r": 0.0359,
+        "total_r": 2.83,
+        "profit_factor": 1.055,
+        "max_drawdown_r": 11.36,
+        "best_r": 1.95,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 48,
+          "target": 27,
+          "time": 4
+        }
+      },
+      "split_from_2026": {
+        "trades": 77,
+        "win_rate": 0.4156,
+        "avg_r": 0.1796,
+        "total_r": 13.83,
+        "profit_factor": 1.293,
+        "max_drawdown_r": 12.0,
+        "best_r": 1.95,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 45,
+          "target": 30,
+          "time": 2
+        }
+      }
+    },
+    "NAS100_proxy_NDX": {
+      "symbol": "^NDX",
+      "variant": "variant2",
+      "bars": 3465,
+      "from": "2024-12-12T14:30:00+00:00",
+      "to": "2026-12-11T21:00:00+00:00",
+      "trades": 139,
+      "win_rate": 0.4748,
+      "avg_r": 0.1889,
+      "total_r": 26.25,
+      "profit_factor": 1.393,
+      "max_drawdown_r": 5.58,
+      "best_r": 1.95,
+      "worst_r": -1.05,
+      "exit_reasons": {
+        "stop": 60,
+        "target": 36,
+        "time": 43
+      },
+      "split_before_2026": {
+        "trades": 70,
+        "win_rate": 0.4714,
+        "avg_r": 0.1568,
+        "total_r": 10.98,
+        "profit_factor": 1.335,
+        "max_drawdown_r": 5.58,
+        "best_r": 1.95,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 29,
+          "target": 17,
+          "time": 24
+        }
+      },
+      "split_from_2026": {
+        "trades": 69,
+        "win_rate": 0.4783,
+        "avg_r": 0.2214,
+        "total_r": 15.28,
+        "profit_factor": 1.448,
+        "max_drawdown_r": 4.4,
+        "best_r": 1.95,
+        "worst_r": -1.05,
+        "exit_reasons": {
+          "stop": 31,
+          "target": 19,
+          "time": 19
+        }
+      }
+    }
+  }
+}

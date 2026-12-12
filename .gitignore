@@ -1,0 +1,17 @@
+# Tajomstvá a osobné dáta nikdy do Gitu
+.env
+*.env
+.env.*
+!.env.example
+*secret*
+*password*
+*token*
+*.key
+*.pem
+credentials*
+# Dáta a výstupy
+data/
+results/*.tmp
+__pycache__/
+*.pyc
+.venv/
