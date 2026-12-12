@@ -8,7 +8,7 @@ Verzia pravidiel 3.2, aktualizované 11.11.2026. Dokument pilota mal verziu 3.1 
 - 4 fázy, cieľ 5 % v každej fáze, zisk sa počíta po zatvorení všetkých pozícií.
 - Denný drawdown 5 % v Eval aj na RCF. Východisková equity dňa je o 00:00 chart time, reset 21:00 UTC v lete a 22:00 UTC v zime.
 - Celkový drawdown 10 % pevný z počiatočnej veľkosti, vrátane floating. Pri účte 10 000 USD je hranica 9 000 USD.
-- Min. 4 reálne obchody na fázu. Reálny obchod je samostatná myšlienka, EURUSD a GBPUSD na rovnakej USD myšlienke sú jeden obchod.
+- Min. 4 reálne obchody na fázu. Reálny obchod je samostatná myšlienka, Dva FX páry na rovnakej USD myšlienke sú jeden obchod.
 - Bez časového limitu na aktiváciu ani splnenie cieľa.
 - Split 80 % na začiatku, možnosť zvýšenia do 90 %. Refund bonus 200 % s prvou oprávnenou RCF odmenou.
 - Prvá odmena najskôr 14 kalendárnych dní po prvom RCF obchode, min. 50 USD, všetky pozície zatvorené pred žiadosťou.

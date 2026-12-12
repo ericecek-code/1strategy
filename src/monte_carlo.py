@@ -154,12 +154,10 @@ def run_config(cfg: Config, sims: int, seed: int) -> dict:
 def default_configs() -> list[Config]:
     configs: list[Config] = []
     for win_rate in (0.40, 0.45, 0.50, 0.55):
-        configs.append(Config("variant1-trend-pullback", 0.35, 1.8, 2, win_rate))
-        configs.append(Config("variant2-breakout", 0.30, 2.0, 2, win_rate))
+        configs.append(Config("breakout", 0.30, 2.0, 2, win_rate))
     # Citlivosť na náklady pri win rate 50 %
     for cost_r in (0.0, 0.15):
-        configs.append(Config("variant1-trend-pullback", 0.35, 1.8, 2, 0.50, cost_r=cost_r))
-        configs.append(Config("variant2-breakout", 0.30, 2.0, 2, 0.50, cost_r=cost_r))
+        configs.append(Config("breakout", 0.30, 2.0, 2, 0.50, cost_r=cost_r))
     return configs
 
 

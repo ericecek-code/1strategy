@@ -1,2 +1,2 @@
 datum_cas_utc,instrument,variant,smer,vstup,stop_loss,take_profit,atr,risk_pct,session,sprava_v_okoli,vysledok_r,vysledok_pct,dovod_vstupu,poznamka
-2026-01-01T08:00:00Z,GBPUSD,variant2,long,,,,,0.30,London,nie,,,,priklad riadku,zmazat pred pouzitim
+2026-01-01T08:00:00Z,GBPUSD,breakout,long,,,,,0.30,London,nie,,,,priklad riadku,zmazat pred pouzitim

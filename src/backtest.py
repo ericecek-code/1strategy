@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Prototypový backtest Variantu 1 a 2 na H1 dátach z Yahoo Finance.
+"""Prototypový backtest breakout stratégie na H1 dátach z Yahoo Finance.
 
 Dôležité obmedzenia, čítať pred interpretáciou výsledkov:
-- EURUSD=X a GBPUSD=X sú spotové kurzy, GC=F je zlatý futures kontrakt
-  a ^NDX je index Nasdaq-100. Nie sú to CFD symboly XAUUSD a NAS100
+- GBPUSD=X je spotový kurz a ^NDX je index Nasdaq-100. Nie je to CFD symbol NAS100
   z RF-Trader, spread a exekúcia sa budú líšiť.
 - H1 sviečka nehovorí poradie SL/TP vnútri sviečky. Ak sú v jednej
   sviečke zasiahnuté obe, počíta sa konzervatívne SL ako prvé.
@@ -26,9 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SYMBOLS = {
-    "EURUSD": "EURUSD=X",
     "GBPUSD": "GBPUSD=X",
-    "XAUUSD_proxy_GC": "GC=F",
     "NAS100_proxy_NDX": "^NDX",
 }
 
@@ -184,25 +181,7 @@ def run_trades(instrument: str, variant: str, bars: list[Bar], signals: list[int
     return trades
 
 
-def variant1_signals(bars: list[Bar]) -> list[int]:
-    """Trend-pullback: H4 trend, H1 pullback k EMA20 a uzavretie späť v smere trendu."""
-    closes = [b.close for b in bars]
-    ema20_h1 = ema(closes, 20)
-    trends = h4_trend(bars)
-    signals = [0] * len(bars)
-    for i in range(1, len(bars)):
-        if not (8 <= bars[i].hour_utc <= 17):
-            continue
-        if ema20_h1[i] is None or ema20_h1[i - 1] is None or trends[i] == 0:
-            continue
-        if trends[i] > 0 and bars[i - 1].low <= ema20_h1[i - 1] and bars[i].close > ema20_h1[i] and bars[i].close > bars[i].open:
-            signals[i] = 1
-        elif trends[i] < 0 and bars[i - 1].high >= ema20_h1[i - 1] and bars[i].close < ema20_h1[i] and bars[i].close < bars[i].open:
-            signals[i] = -1
-    return signals
-
-
-def variant2_signals(bars: list[Bar], session_hours: range) -> list[int]:
+def breakout_signals(bars: list[Bar], session_hours: range) -> list[int]:
     """Breakout predchádzajúceho dňa high/low v smere H4 trendu, len v session."""
     trends = h4_trend(bars)
     by_day: dict[str, list[Bar]] = {}
@@ -269,7 +248,7 @@ def main() -> None:
     report: dict = {
         "source": "Yahoo Finance chart API, H1, range 2y, stiahnuté pri spustení",
         "limitations": [
-            "GC=F a ^NDX sú proxy, nie XAUUSD a NAS100 CFD z RF-Trader",
+            "^NDX je proxy, nie NAS100 CFD z RF-Trader",
             "SL sa počíta pred TP, ak sú obe v jednej H1 sviečke",
             "náklady modelované 0,05R, nie skutočný spread",
             "prototyp logiky, nie dôkaz hrany",
@@ -278,19 +257,14 @@ def main() -> None:
     }
 
     plan = [
-        ("EURUSD", "variant1", 1.5, 1.8, 48, None),
-        ("XAUUSD_proxy_GC", "variant1", 1.5, 1.8, 48, None),
-        ("GBPUSD", "variant2", 1.2, 2.0, 12, range(7, 12)),
-        ("NAS100_proxy_NDX", "variant2", 1.2, 2.0, 8, range(14, 17)),
+        ("GBPUSD", "breakout", 1.2, 2.0, 12, range(7, 12)),
+        ("NAS100_proxy_NDX", "breakout", 1.2, 2.0, 8, range(14, 17)),
     ]
     for instrument, variant, atr_mult, rr, max_hold, session in plan:
         symbol = SYMBOLS[instrument]
         bars = download_h1(symbol, args.cache_dir)
         atr_values = atr(bars, 14)
-        if variant == "variant1":
-            signals = variant1_signals(bars)
-        else:
-            signals = variant2_signals(bars, session or range(0, 24))
+        signals = breakout_signals(bars, session or range(0, 24))
         trades = run_trades(instrument, variant, bars, signals, atr_values, atr_mult, rr, max_hold)
         first = datetime.fromtimestamp(bars[0].ts, tz=timezone.utc).isoformat() if bars else None
         last = datetime.fromtimestamp(bars[-1].ts, tz=timezone.utc).isoformat() if bars else None

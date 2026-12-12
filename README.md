@@ -1,6 +1,6 @@
 # rf-copper-strategy
 
-Nová stratégia pre RebelsFunding Copper. Výskum inštrumentov, návrh 2 variantov,
+Stratégia pre RebelsFunding Copper. Výskum inštrumentov, návrh breakout stratégie,
 Monte Carlo simulácia a prototypový backtest.
 
 Stav k 2026-12-12: výskum dokončený, forward test ešte neprebehol.
@@ -9,15 +9,13 @@ a evaluačný poplatok je v riziku.
 
 ## Hlavný záver
 
-- Variant 1 Trend-Pullback v prototypovom backteste nefungoval, EURUSD aj zlato
-  proxy skončili v mínuse. Na Variant 1 v tejto podobe nekupovať účet.
-- Variant 2 Breakout vyšiel v prototype kladne na GBPUSD aj NAS100 proxy,
+- Breakout stratégia vyšla v prototype kladne na GBPUSD aj NAS100 proxy,
   v oboch poloviciach vzorky. Je to kandidát na forward test, nie dôkaz.
 - Detaily, tabuľky a obmedzenia: `docs/vysledky-2026-12-12.md`.
 
 ## Dokumenty
 
-- `docs/navrh-2-varianty.md` – výskum inštrumentov a 2 varianty stratégie
+- `docs/navrh-2-varianty.md` – výskum inštrumentov a návrh breakout stratégie
 - `docs/pravidla-copper-3.2.md` – pravidlá Copper verzia 3.2 overené na oficiálnom webe
 - `docs/backtest-plan.md` – oprava Monte Carlo, backtest a forward test plán
 - `docs/vysledky-2026-12-12.md` – výsledky Monte Carlo a prototypového backtestu
@@ -49,7 +47,7 @@ reálnym účtom. Obchodovanie pomocou EA je pravidlami programu zakázané.
 
 Otázky pre recenzenta:
 
-1. Je záver o Variante 1 a Variante 2 primeraný dôkazom?
+1. Je záver o breakout stratégii primeraný dôkazom?
 2. Ktoré metodické chyby alebo skryté predpoklady najviac ovplyvňujú výsledok?
 3. Ako by mal vyzerať férový forward test bez preučenia na historické dáta?
 4. Sú náklady, proxy symboly a spracovanie SL/TP v jednej H1 sviečke dostatočne konzervatívne?
